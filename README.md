@@ -1,5 +1,8 @@
 # TWRP device tree for ZTE SM88XX
 
+## Thanks
+[Coding-BR](https://github.com/Coding-BR) for fix touch and fastbootd mode 
+
 ## Supported devices
 - RedMagic 11 pro
 - ZTE Z80 Ultra
