@@ -30,13 +30,14 @@ Works:
 - [X] ADB
 - [X] Display
 - [X] Decryption
-- [X] Fasbootd 
 - [X] Flashing
 - [X] MTP
 - [X] Sideload 
 - [X] USB OTG
 - [X] Touchscreen
 
+No Work :
+- Fasbootd 
 ## To use it:
 
 ```shell
