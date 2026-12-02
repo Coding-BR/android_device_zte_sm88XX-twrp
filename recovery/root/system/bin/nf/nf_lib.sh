@@ -141,18 +141,21 @@ nf_ts() {
 # 解析分区设备节点（自动补当前槽后缀，也支持裸名/函数外的 _a _b）
 nf_dev() {
     name=$1
-    if [ -e "/dev/block/by-name/$name" ]; then
+    case "$name" in
+        ''|*[!A-Za-z0-9._-]*) return 1 ;;
+    esac
+    if [ -b "/dev/block/by-name/$name" ]; then
         echo "/dev/block/by-name/$name"
         return 0
     fi
     slot=$(nf_slot)
-    if [ -e "/dev/block/by-name/$name$slot" ]; then
+    if [ -b "/dev/block/by-name/$name$slot" ]; then
         echo "/dev/block/by-name/$name$slot"
         return 0
     fi
     other=_a
     [ "$slot" = "_a" ] && other=_b
-    if [ -e "/dev/block/by-name/$name$other" ]; then
+    if [ -b "/dev/block/by-name/$name$other" ]; then
         echo "/dev/block/by-name/$name$other"
         return 0
     fi
